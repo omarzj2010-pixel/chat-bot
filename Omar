@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>بوت الذكاء الاصطناعي</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f0f2f5;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+  }
+
+  header {
+    background-color: #8e44ad;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    font-size: 24px;
+  }
+
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    overflow-y: auto;
+  }
+
+  .chat {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+  }
+
+  .message {
+    padding: 8px 12px;
+    border-radius: 10px;
+    max-width: 80%;
+  }
+
+  .user {
+    background-color: #2ecc71;
+    color: white;
+    align-self: flex-end;
+  }
+
+  .bot {
+    background-color: #ecf0f1;
+    align-self: flex-start;
+  }
+
+  footer {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    background-color: #fff;
+    border-top: 1px solid #ccc;
+  }
+
+  input {
+    flex: 1;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+  }
+
+  button {
+    padding: 10px 15px;
+    background-color: #8e44ad;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background-color: #732d91;
+  }
+
+</style>
+</head>
+<body>
+
+<header>بوت الذكاء الاصطناعي</header>
+
+<main>
+  <div class="chat" id="chatBox"></div>
+</main>
+
+<footer>
+  <input type="text" id="userInput" placeholder="اكتب سؤالك هنا..." />
+  <button onclick="sendMessage()">أرسل</button>
+</footer>
+
+<script>
+const chatBox = document.getElementById('chatBox');
+const userInput = document.getElementById('userInput');
+
+// قاعدة الردود: هنا تقدر تضيف أسئلة وإجابات
+const responses = {
+  "مرحبا": "أهلاً! كيف يمكنني مساعدتك اليوم؟",
+  "كيفك": "أنا بخير، شكراً لسؤالك!",
+  "اسمك": "أنا بوت الذكاء الاصطناعي الخاص بك 😊",
+  "ما هي البرمجة": "البرمجة هي كتابة التعليمات للأجهزة لكي تنفذ مهام محددة.",
+  "ما هو HTML": "HTML هي لغة ترميز صفحات الويب."
+};
+
+function sendMessage() {
+  const text = userInput.value.trim();
+  if (!text) return;
+
+  // رسالة المستخدم
+  const userMsg = document.createElement('div');
+  userMsg.classList.add('message', 'user');
+  userMsg.textContent = text;
+  chatBox.appendChild(userMsg);
+
+  userInput.value = '';
+
+  // استجابة البوت
+  const botMsg = document.createElement('div');
+  botMsg.classList.add('message', 'bot');
+
+  let found = false;
+  for (let key in responses) {
+    if (text.includes(key)) {
+      botMsg.textContent = responses[key];
+      found = true;
+      break;
+    }
+  }
+
+  if (!found) botMsg.textContent = 'آسف، لا أعرف الإجابة على هذا السؤال 🤔';
+
+  chatBox.appendChild(botMsg);
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
+</script>
+
+</body>
+</html>
